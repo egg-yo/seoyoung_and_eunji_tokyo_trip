@@ -323,7 +323,6 @@
     color:var(--ink-dim);
     white-space:nowrap;
   }
-  .daychip .dc-ic{font-size:.8rem;line-height:1;}
   .daychip b{font-family:'Gowun Batang',serif;font-size:.92rem;color:var(--ink);}
 
   /* region colors: 도쿄(gold) · 가마쿠라(jade) · 시즈오카(sky) */
@@ -338,26 +337,30 @@
   .daychip.region-kamakura[aria-selected="true"]{background:#5fb8a4;border-color:#5fb8a4;}
   .daychip.region-shizuoka[aria-selected="true"]{background:#6fa8e0;border-color:#6fa8e0;}
 
-  .daygroup-label{
+  .daygroup{
     flex:0 0 auto;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    gap:5px;
+  }
+  .daygroup:not(:last-child){
+    padding-right:10px;
+    margin-right:2px;
+    border-right:1px solid var(--line-strong);
+  }
+  .daygroup-label{
     display:flex;
     align-items:center;
     gap:3px;
-    align-self:center;
-    padding:0 2px;
     font-size:.62rem;
     color:var(--ink-faint);
     white-space:nowrap;
   }
-  .daygroup-label::before{
-    content:'';
-    display:inline-block;
-    width:1px;
-    height:16px;
-    background:var(--line-strong);
-    margin-right:4px;
+  .daygroup-chips{
+    display:flex;
+    gap:8px;
   }
-  .daygroup-label:first-child::before{display:none;}
 
   .daypanel[hidden]{display:none!important;}
   .day-head{
@@ -776,18 +779,38 @@
     <section class="screen" id="screen-itinerary" data-screen hidden>
 
       <div class="daybar" id="dayBar" role="tablist">
-        <span class="daygroup-label">🗼 도쿄</span>
-        <button class="daychip region-tokyo" data-day="0" role="tab"><span class="dc-ic">🗼</span><b>D1</b>12/29 화</button>
-        <button class="daychip region-tokyo" data-day="1" role="tab"><span class="dc-ic">🗼</span><b>D2</b>12/30 수</button>
-        <span class="daygroup-label">⛩ 가마쿠라</span>
-        <button class="daychip region-kamakura" data-day="2" role="tab"><span class="dc-ic">⛩</span><b>D3</b>12/31 목</button>
-        <span class="daygroup-label">🗼 도쿄</span>
-        <button class="daychip region-tokyo" data-day="3" role="tab"><span class="dc-ic">🗼</span><b>D4</b>1/1 금</button>
-        <span class="daygroup-label">🗻 시즈오카</span>
-        <button class="daychip region-shizuoka" data-day="4" role="tab"><span class="dc-ic">🗻</span><b>D5</b>1/2 토</button>
-        <span class="daygroup-label">🗼 도쿄</span>
-        <button class="daychip region-tokyo" data-day="5" role="tab"><span class="dc-ic">🗼</span><b>D6</b>1/3 일</button>
-        <button class="daychip region-tokyo" data-day="6" role="tab"><span class="dc-ic">🗼</span><b>D7</b>1/4 월</button>
+        <div class="daygroup">
+          <span class="daygroup-label">🗼 도쿄</span>
+          <div class="daygroup-chips">
+            <button class="daychip region-tokyo" data-day="0" role="tab"><b>D1</b>12/29 화</button>
+            <button class="daychip region-tokyo" data-day="1" role="tab"><b>D2</b>12/30 수</button>
+          </div>
+        </div>
+        <div class="daygroup">
+          <span class="daygroup-label">⛩ 가마쿠라</span>
+          <div class="daygroup-chips">
+            <button class="daychip region-kamakura" data-day="2" role="tab"><b>D3</b>12/31 목</button>
+          </div>
+        </div>
+        <div class="daygroup">
+          <span class="daygroup-label">🗼 도쿄</span>
+          <div class="daygroup-chips">
+            <button class="daychip region-tokyo" data-day="3" role="tab"><b>D4</b>1/1 금</button>
+          </div>
+        </div>
+        <div class="daygroup">
+          <span class="daygroup-label">🗻 시즈오카</span>
+          <div class="daygroup-chips">
+            <button class="daychip region-shizuoka" data-day="4" role="tab"><b>D5</b>1/2 토</button>
+          </div>
+        </div>
+        <div class="daygroup">
+          <span class="daygroup-label">🗼 도쿄</span>
+          <div class="daygroup-chips">
+            <button class="daychip region-tokyo" data-day="5" role="tab"><b>D6</b>1/3 일</button>
+            <button class="daychip region-tokyo" data-day="6" role="tab"><b>D7</b>1/4 월</button>
+          </div>
+        </div>
       </div>
 
       <!-- DAY 1 -->
